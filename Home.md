@@ -17,6 +17,7 @@ To use the SummaryCreator, you have to create a configuration file where the opt
 	],
 	"energy": [
 		{
+			"id": "6F3EEF4A-FC2F-4E67-99A6-543B3D9C2ABC",
 			"format": "Sel",
 			"resource": "file:///C:/Data/Energy/PlugSocket.csv"
 		}
@@ -39,6 +40,7 @@ To use the SummaryCreator, you have to create a configuration file where the opt
 
 **energy**: Energy time series data
 
+- `id`: The id of the sensor or time serie. The value will be used to map the values from the source to the excel column and must therefore be the same on both sides
 - `format`: Specify the file content format. Possible values are `Sel`, `Selv2` and `Selv3`. Find more information's under 'Energy Source Formats'
 - `Resource`: Must be a valid uri to a local or remote source
 
@@ -72,11 +74,6 @@ value,capturedAt
 40221633.98666889,2018-12-15 23:30:00
 ```
 
-Additionally the file name must follow the following structure, so the sensor id can be extracted:
-
-```dbdata_6F5CBF4A-FCF2-4E67-99A6-3AAA3D9C8F11.csv```
-
-
 #### Selv3 Specification
 
 The content format of **Selv3** is a json file and is defined as follow:
@@ -95,8 +92,6 @@ The content format of **Selv3** is a json file and is defined as follow:
 	]
 }
 ```
-
-This content can only be downloaded from a url with the following with the following structure, so the sensor id can be extracted: `https://api.sel.energy/api_v1/timeseries/6F5CBF4A-FCF2-4E67-99A6-3AAA3D9C8F11/Any/`
 
 ### Run
 
